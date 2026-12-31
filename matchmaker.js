@@ -1,6 +1,8 @@
 const pathUtils = require("path")
 const vscode = require("vscode")
 
+const testSuffixes = [".test", "_test", "_spec", "-spec", ".spec"]
+
 class Matchmaker {
   // Public: Construct a {Matchmaker} for the given path.
   //
@@ -41,7 +43,7 @@ class Matchmaker {
   //
   //   2. Drop the leading directory, and look for a file whose path matches:
   //
-  //        `**/models/post{.test,_test,_spec,-spec}.rb`
+  //        `**/models/post{.test,_test,_spec,-spec,.spec}.rb`
   //
   //     If such a file exists, use that file as the match. If no such file
   //     exists, continue to the next step.
@@ -49,7 +51,7 @@ class Matchmaker {
   //   3. Drop the leading directory used in the preceding step. Look for a file
   //      whose path matches:
   //
-  //        `**/post{.test,_test,_spec,-spec}.rb`
+  //        `**/post{.test,_test,_spec,-spec,.spec}.rb`
   //
   //     If such a file exists, use that file as the match. If no such file
   //     exists, then stop searching (since there are no more leading
@@ -180,17 +182,14 @@ class Matchmaker {
   basenamePattern(path) {
     const basename = pathUtils.basename(path, pathUtils.extname(path))
 
-    // TODO Refactor and/or use better names or comments
-
-    // If this file already ends with `_test` or `.test` or `_spec` or `-spec`,
-    // then remove that from the name. If it does NOT end with `_test` or
-    // `.test` or `_spec` or `-spec`, then add those items as optional suffixes
-    // for the pattern.
-    if (basename.match("(.test|_test|_spec|-spec)$")) {
-      return basename.replace(new RegExp("(.test|_test|_spec|-spec)$"), "")
-    } else {
-      return `${basename}{.test,_test,_spec,-spec}`
+    const suffix = testSuffixes.find((candidate) =>
+      basename.endsWith(candidate),
+    )
+    if (suffix) {
+      return basename.slice(0, -suffix.length)
     }
+
+    return `${basename}{${testSuffixes.join(",")}}`
   }
 }
 
