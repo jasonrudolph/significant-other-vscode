@@ -183,6 +183,28 @@ suite("finding the complementary path for a file", () => {
     ])
   })
 
+  suite("with .spec files in JavaScript and TypeScript projects", () => {
+    suiteSetup(() => {
+      setupDirectoryContents(workspaceFolderPath, [
+        "src/contest.js",
+        "src/contest.spec.js",
+        "src/models/profile.ts",
+        "test/models/profile.spec.ts",
+      ])
+    })
+
+    testMatchingFor([
+      {
+        srcPath: "src/contest.js",
+        testPath: "src/contest.spec.js",
+      },
+      {
+        srcPath: "src/models/profile.ts",
+        testPath: "test/models/profile.spec.ts",
+      },
+    ])
+  })
+
   suite("when no complementary path exists", () => {
     suiteSetup(() => {
       let filePaths = ["main.js"]

@@ -13,12 +13,13 @@ Significant Other is intended to work automatically with popular project structu
 Significant Other assumes that:
 
 - You want to toggle between a source file and _the_ corresponding test file, or vice versa.
-- The source file and the test file _start_ with the same name. The test file _may_ include a suffix of `_test`, `.test`, `_spec`, or `-spec`. For example, you can toggle between:
+- The source file and the test file _start_ with the same name. The test file _may_ include a suffix of `_test`, `.test`, `_spec`, `-spec`, or `.spec`. For example, you can toggle between:
   - `lib/profile.js` and `spec/profile.js`
   - `app/models/profile.rb` and `test/models/profile_test.rb`
   - `src/profile.js` and `src/profile_spec.js`
   - `lib/profile.js` and `test/profile.test.js`
   - `profile.js` and `profile-spec.js`
+  - `src/profile.ts` and `src/profile.spec.ts`
   - `lib/kv.go` and `lib/kv_test.go`
 - The source file and the test file have the same file extension. (I may consider removing this assumption at some point.)
 
